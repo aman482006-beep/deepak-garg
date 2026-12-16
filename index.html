@@ -16,13 +16,48 @@
 @media(max-width:700px){.wrap{width:calc(100% - 38px)}nav{height:68px}.navlinks{display:none}.nav-cta{padding:12px 13px;font-size:8px}.hero{padding:55px 0 45px}.hero-grid,.about-grid,.research-grid,.eco-grid{grid-template-columns:1fr;gap:36px}.hero-card{min-height:420px}.stats-grid{grid-template-columns:1fr 1fr}.stat{padding:18px 12px}.stat:first-child{padding-left:0}.stat:nth-child(2n){border-right:0}.stat:nth-child(3){border-right:1px solid var(--line)}.stat:nth-child(4){padding-left:12px}.stat:nth-child(5){border:0}.section{padding:72px 0}.section-head{display:block;margin-bottom:32px}.section-head p{margin-top:15px}.leader-grid,.governance-grid,.talks-grid{grid-template-columns:1fr}.timeline-item{grid-template-columns:1fr;gap:8px}.award-grid{grid-template-columns:1fr 1fr}.contact{padding-bottom:50px}.contact-panel{display:block;padding:32px 25px}.contact-actions{margin-top:24px}.footer-row{display:block;line-height:2.5}.footer-links{margin-top:8px;flex-wrap:wrap}.metric-grid{gap:8px}.research-metric{padding:18px}.research-metric b{font-size:29px}}
 @media(max-width:380px){.stats-grid{grid-template-columns:1fr}.stat,.stat:first-child,.stat:nth-child(4){padding:15px 0;border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border:0}.award-grid{grid-template-columns:1fr}.hero-card{min-height:360px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Interaction and brand treatment */
+.mobile-toggle{display:none;background:transparent;border:1px solid var(--line);color:var(--forest);width:40px;height:40px;font-size:18px;cursor:pointer}
+.brand-panel{margin-top:44px;padding:27px 28px;background:#ffffff0b;border:1px solid rgba(255,255,255,.2)}
+.brand-panel-heading{display:flex;align-items:end;justify-content:space-between;gap:25px}
+.brand-panel-heading p{max-width:400px;margin:0;color:#d1d9d0ad;font-size:10px;line-height:1.8}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:23px 0 7px}
+.brand-logo{min-width:105px;display:flex;align-items:center;gap:10px;color:#f7f5ed;text-decoration:none}
+.brand-logo img{width:30px;height:30px;object-fit:contain;display:block}
+.brand-logo span{font:700 10px var(--display);letter-spacing:.05em}
+.brand-word span{font:800 18px var(--display);letter-spacing:-.05em;color:#fff}
+.alumni-heading{margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
+.outcome-row{padding-bottom:0}
+.copy-email{background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.back-top{position:fixed;right:22px;bottom:22px;z-index:25;width:44px;height:44px;border:1px solid #d8c6a2;background:var(--forest);color:white;border-radius:50%;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:all .2s}
+.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+.toast{position:fixed;left:50%;bottom:25px;z-index:40;transform:translate(-50%,20px);padding:12px 17px;background:#193d32;color:white;border:1px solid #b69b6b;font:700 10px var(--display);letter-spacing:.04em;opacity:0;pointer-events:none;transition:all .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.is-visible{opacity:1;transform:none}
+@media(max-width:700px){
+ .mobile-toggle{display:block;order:3}
+ .nav-cta{order:2;margin-left:auto;margin-right:10px}
+ #site-nav{position:relative}
+ #site-nav .navlinks{display:none;position:absolute;top:68px;left:-19px;right:-19px;padding:18px 20px 22px;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 12px 20px #102b2410;flex-direction:column;align-items:flex-start;gap:19px}
+ #site-nav.menu-open .navlinks{display:flex}
+ .brand-panel{padding:20px 17px}
+ .brand-panel-heading{display:block}
+ .brand-panel-heading p{margin-top:12px}
+ .brand-row{justify-content:flex-start;gap:21px}
+ .brand-logo{min-width:120px}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.back-top,.toast{transition:none}}
+
 </style>
 </head>
 <body>
 <header class="topbar">
- <nav class="wrap" aria-label="Main navigation">
+ <nav class="wrap" id="site-nav" aria-label="Main navigation">
   <a class="brand" href="#top"><span class="brandmark">DG</span><span>Prof. Deepak Garg</span></a>
-  <div class="navlinks"><a href="#profile">Profile</a><a href="#leadership">Leadership</a><a href="#ecosystem">AI ecosystem</a><a href="#research">Research</a><a href="#speaking">Speaking</a></div>
+  <div class="navlinks" id="primary-links"><a href="#profile">Profile</a><a href="#leadership">Leadership</a><a href="#ecosystem">AI ecosystem</a><a href="#research">Research</a><a href="#speaking">Speaking</a></div>
+  <button class="mobile-toggle" id="mobile-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
   <a class="nav-cta" href="https://www.linkedin.com/in/deepakgarg1/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
  </nav>
 </header>
@@ -88,7 +123,7 @@
     <small>National initiative · leadingindia.ai</small>
     <h3>Building capability at scale.</h3>
     <p>leadingindia.ai — “Leading the Change in Institutions for Excellence” — focuses on AI development, skilling and research. SR University’s leadership profile describes the initiative as reaching more than one million learners through a network of institutional and consortium collaborations.</p>
-    <div class="eco-figures"><div class="eco-figure"><b>1M+</b><span>Students reached through AI skilling</span></div><div class="eco-figure"><b>700+</b><span>Consortium collaborations</span></div></div>
+    <div class="eco-figures"><div class="eco-figure"><b>939+</b><span>Partnered institutions</span></div><div class="eco-figure"><b>138K+</b><span>Learners certified</span></div><div class="eco-figure"><b>253</b><span>Workshops conducted</span></div><div class="eco-figure"><b>1,467</b><span>Internships facilitated</span></div></div>
     <p><a class="text-link" style="color:#e6d9bd;border-color:#b69b6b" href="https://leadingindia.ai/" target="_blank" rel="noopener noreferrer">Explore leadingindia.ai ↗</a></p>
    </div>
    <div class="project-list">
@@ -97,6 +132,22 @@
     <article class="project"><div class="project-head"><h4>Assistive Sight Enabler</h4><b>₹14 lakh</b></div><p>AI-powered assistive technology using object detection to support visually impaired users, with support from the Department of Biotechnology.</p></article>
     <article class="project"><div class="project-head"><h4>Predictive Analytics in Skill Development</h4><b>₹2.5 lakh</b></div><p>National Skill Development Corporation-supported work applying AI and machine learning to workforce skill development.</p></article>
    </div>
+  <div class="brand-panel">
+   <div class="brand-panel-heading"><div class="kicker">Industry & academic ecosystem</div><p>Organisations named by LeadingIndia as collaborators, technology partners or supporters of the initiative.</p></div>
+   <div class="brand-row" aria-label="LeadingIndia initiative partners">
+    <a class="brand-logo" href="https://www.nvidia.com/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/nvidia/76B900" alt="NVIDIA logo"><span>NVIDIA</span></a>
+    <a class="brand-logo" href="https://aws.amazon.com/education/awseducate/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/amazonaws/232F3E" alt="Amazon Web Services logo"><span>AWS Educate</span></a>
+    <a class="brand-logo" href="https://www.microsoft.com/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/microsoft/5E5E5E" alt="Microsoft logo"><span>Microsoft</span></a>
+    <a class="brand-logo brand-word" href="https://videoken.com/" target="_blank" rel="noopener noreferrer"><span>videoken</span></a>
+    <a class="brand-logo brand-word" href="https://edvantics.com/" target="_blank" rel="noopener noreferrer"><span>Edvantics</span></a>
+   </div>
+   <div class="brand-panel-heading alumni-heading"><div class="kicker">Learner career outcomes</div><p>LeadingIndia reports that programme learners have gone on to work at organisations including these companies. This is an alumni-outcomes reference, not a sponsorship claim.</p></div>
+   <div class="brand-row outcome-row" aria-label="Companies employing programme alumni">
+    <a class="brand-logo" href="https://www.google.com/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/google/4285F4" alt="Google logo"><span>Google</span></a>
+    <a class="brand-logo" href="https://about.meta.com/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/meta/0866FF" alt="Meta logo"><span>Meta</span></a>
+    <a class="brand-logo" href="https://www.microsoft.com/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/microsoft/5E5E5E" alt="Microsoft logo"><span>Microsoft</span></a>
+   </div>
+  </div>
   </div>
  </div>
 </section>
@@ -174,10 +225,71 @@
 <section class="contact">
  <div class="wrap contact-panel">
   <div><div class="kicker">Connect & collaborate</div><h2>For research, academia<br>and industry conversations.</h2><p>Explore his institutional work, research, public commentary and AI initiatives.</p></div>
-  <div class="contact-actions"><a class="button button-light" href="mailto:contact@gdeepak.com">Email Prof. Garg ↗</a><a class="secondary-light" href="https://www.linkedin.com/in/deepakgarg1/" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a><a class="secondary-light" href="https://sru.edu.in/about/" target="_blank" rel="noopener noreferrer">SR University ↗</a><a class="secondary-light" href="https://leadingindia.ai/" target="_blank" rel="noopener noreferrer">leadingindia.ai ↗</a></div>
+  <div class="contact-actions"><a class="button button-light" href="https://mail.google.com/mail/?view=cm&fs=1&to=deepak.garg%40cbre.com&su=Professional%20Enquiry" target="_blank" rel="noopener noreferrer">Compose in Gmail ↗</a><a class="secondary-light" href="mailto:deepak.garg@cbre.com?subject=Professional%20Enquiry">Use default mail app ↗</a><button class="secondary-light copy-email" id="copy-email" type="button" data-email="deepak.garg@cbre.com">Copy email address</button><a class="secondary-light" href="https://www.linkedin.com/in/deepakgarg1/" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a><a class="secondary-light" href="https://sru.edu.in/about/" target="_blank" rel="noopener noreferrer">SR University ↗</a><a class="secondary-light" href="https://leadingindia.ai/" target="_blank" rel="noopener noreferrer">leadingindia.ai ↗</a></div>
  </div>
 </section>
 </main>
+<button class="back-top" id="back-top" aria-label="Back to top" title="Back to top">↑</button>
+<div class="toast" id="site-toast" role="status" aria-live="polite"></div>
 <footer><div class="wrap footer-row"><strong>Prof. Deepak Garg</strong><span>Academic leadership · Artificial intelligence · Research</span><div class="footer-links"><a href="https://gdeepak.com/" target="_blank" rel="noopener noreferrer">Website</a><a href="https://www.linkedin.com/in/deepakgarg1/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="#top">Back to top ↑</a></div></div><div class="wrap source-note">Profile information is based on published SR University, personal website and professional biography material. Research metrics are attributed to the SR University profile and may change with subsequent indexing and updates.</div></footer>
+
+<script>
+(() => {
+  const nav = document.getElementById('site-nav');
+  const toggle = document.getElementById('mobile-toggle');
+  const toast = document.getElementById('site-toast');
+  const backTop = document.getElementById('back-top');
+
+  toggle?.addEventListener('click', () => {
+    const open = nav.classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    toggle.textContent = open ? '×' : '☰';
+  });
+  document.querySelectorAll('#primary-links a').forEach(link => link.addEventListener('click', () => {
+    nav.classList.remove('menu-open');
+    toggle?.setAttribute('aria-expanded', 'false');
+    if (toggle) { toggle.textContent = '☰'; toggle.setAttribute('aria-label','Open navigation'); }
+  }));
+
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    window.clearTimeout(showToast.timer);
+    showToast.timer = window.setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  document.getElementById('copy-email')?.addEventListener('click', async () => {
+    const email = 'deepak.garg@cbre.com';
+    try {
+      await navigator.clipboard.writeText(email);
+      showToast('Email address copied');
+    } catch {
+      window.location.href = 'mailto:' + email;
+      showToast('Opening your email app');
+    }
+  });
+
+  backTop?.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  const onScroll = () => backTop?.classList.toggle('visible', window.scrollY > 520);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const sections = document.querySelectorAll('main section');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.08});
+    sections.forEach(section => { section.classList.add('reveal'); observer.observe(section); });
+  }
+})();
+</script>
+
 </body>
 </html>
